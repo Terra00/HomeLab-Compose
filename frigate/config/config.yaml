@@ -69,7 +69,11 @@ cameras:
       height: 396
       fps: 5
     motion:
-      mask: 0.409,0.092,1,0.244,1,0,0.41,0.001
+      mask:
+        motion_mask_1:
+          friendly_name: Motion Mask 1
+          enabled: true
+          coordinates: 0.409,0.092,1,0.244,1,0,0.41,0.001
       threshold: 25
       contour_area: 100
     objects:
@@ -112,18 +116,18 @@ cameras:
         inertia: 1
         loitering_time: 0
 
-  cam2:
-    ffmpeg:
-      inputs:
-        - path: rtsp://10.0.0.102:554/stream
-          roles:
-            - detect
-            - record
-    detect:
-      fps: 3
-    motion:
-      threshold: 30
-      contour_area: 150
+  # cam2:
+    # ffmpeg:
+      # inputs:
+        # - path: rtsp://10.0.0.102:554/stream
+          # roles:
+            # - detect
+            # - record
+    # detect:
+      # fps: 3
+    # motion:
+      # threshold: 30
+      # contour_area: 150
 
   cam4:
     ffmpeg:
@@ -135,7 +139,11 @@ cameras:
           roles:
             - record
     motion:
-      mask: 0.596,0.003,0.595,0.157,0.881,0.773,0.965,0
+      mask:
+        motion_mask_1:
+          friendly_name: Motion Mask 1
+          enabled: true
+          coordinates: 0.596,0.003,0.595,0.157,0.881,0.773,0.965,0
       threshold: 35
       contour_area: 200
     objects:
@@ -180,7 +188,7 @@ cameras:
           threshold: 0.65
 
 birdseye:
-  enabled: True
+  enabled: true
   mode: continuous
   width: 1280
   height: 720
@@ -188,7 +196,7 @@ birdseye:
   layout:
     scaling_factor: 2.0
 
-version: 0.17-0
+version: 0.18-0
 camera_groups:
   Esterne:
     order: 1
