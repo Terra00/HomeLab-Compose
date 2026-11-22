@@ -55,50 +55,34 @@ snapshots:
   retain:
     default: 10
 
-cameras:
+go2rtc:
+  streams:
+    cam2_detect:
+      - ffmpeg:rtsp://tapoha:tapohaos@10.0.0.102:554/stream2#video=h264#rotate=90
+    cam2_record:
+      - ffmpeg:rtsp://tapoha:tapohaos@10.0.0.102:554/stream1#video=h264#rotate=90
+    cam3_detect:
+      - ffmpeg:rtsp://tapoha:tapohaos@10.0.0.103:554/stream2#video=h264#rotate=270
+    cam3_record:
+      - ffmpeg:rtsp://tapoha:tapohaos@10.0.0.103:554/stream1#video=h264#rotate=270
 
-  cam1:
+cameras:
+  cam2:
+    ui:
+      order: 1
+    birdseye:
+      order: 1
     ffmpeg:
       inputs:
-        - path: rtsp://10.0.0.101:554/stream
+        - path: rtsp://127.0.0.1:8554/cam2_detect
           roles:
             - detect
+        - path: rtsp://127.0.0.1:8554/cam2_record
+          roles:
             - record
     detect:
-      width: 704
-      height: 396
-      fps: 5
-    motion:
-      mask:
-        motion_mask_1:
-          friendly_name: Motion Mask 1
-          enabled: true
-          coordinates: 0.409,0.092,1,0.244,1,0,0.41,0.001
-      threshold: 25
-      contour_area: 100
-    objects:
-      filters:
-        person:
-          min_area: 3000
-          threshold: 0.75
-    zones:
-      Persona_1:
-        coordinates: 0.138,0.578,0.33,0.203,0.838,0.382,0.658,0.853
-        inertia: 3
-    review:
-      alerts:
-        required_zones:
-          - Persona_1
-
-  cam3:
-    ffmpeg:
-      inputs:
-        - path: rtsp://tapoha:tapohaos@10.0.0.103:554/stream2
-          roles:
-            - detect
-        - path: rtsp://tapoha:tapohaos@10.0.0.103:554/stream1
-          roles:
-            - record
+      width: 360
+      height: 640
     motion:
       threshold: 25
       contour_area: 100
@@ -107,29 +91,71 @@ cameras:
         cat:
           min_area: 800
           threshold: 0.65
-    zones:
-      gatto:
-        coordinates: 
-          0.561,0.463,0.534,0.541,0.567,0.787,0.756,0.768,0.729,0.217,0.556,0.267
-        objects:
-          - cat
-        inertia: 1
-        loitering_time: 0
 
-  # cam2:
-    # ffmpeg:
-      # inputs:
-        # - path: rtsp://10.0.0.102:554/stream
-          # roles:
-            # - detect
-            # - record
-    # detect:
-      # fps: 3
-    # motion:
-      # threshold: 30
-      # contour_area: 150
+  cam3:
+    ui:
+      order: 2
+    birdseye:
+      order: 2
+    ffmpeg:
+      inputs:
+        - path: rtsp://127.0.0.1:8554/cam3_detect
+          roles:
+            - detect
+        - path: rtsp://127.0.0.1:8554/cam3_record
+          roles:
+            - record
+    detect:
+      width: 360
+      height: 640
+    motion:
+      threshold: 25
+      contour_area: 100
+    objects:
+      filters:
+        cat:
+          min_area: 800
+          threshold: 0.65
+    zones: {}
+
+  cam1:
+    ui:
+      order: 3
+    birdseye:
+      order: 3
+    ffmpeg:
+      inputs:
+        - path: rtsp://tapoha:tapohaos@10.0.0.101:554/stream2
+          roles:
+            - detect
+        - path: rtsp://tapoha:tapohaos@10.0.0.101:554/stream1
+          roles:
+            - record
+    motion:
+      mask:
+        motion_mask_1:
+          friendly_name: Maschera di movimento 1
+          enabled: true
+          coordinates: 0.057,1,0.767,0.571,0.802,0.443,1,0.788,1,1
+      threshold: 35
+      contour_area: 200
+    objects:
+      filters:
+        person:
+          min_area: 4000
+    zones:
+      persone1:
+        coordinates: 0.55,0.136,0.71,0.61,0.071,0.981,0.008,0.32
+        enabled: true
+        inertia: 3
+        loitering_time: 0
+        friendly_name: Persone1
 
   cam4:
+    ui:
+      order: 4
+    birdseye:
+      order: 4
     ffmpeg:
       inputs:
         - path: rtsp://tapoha:tapohaos@10.0.0.104:554/stream2
@@ -152,6 +178,10 @@ cameras:
           min_area: 4000
 
   cam5:
+    ui:
+      order: 5
+    birdseye:
+      order: 5
     ffmpeg:
       inputs:
         - path: rtsp://tapoha:tapohaos@10.0.0.105:554/stream2
@@ -169,46 +199,39 @@ cameras:
           min_area: 800
           threshold: 0.65
 
-  cam6:
-    ffmpeg:
-      inputs:
-        - path: rtsp://tapoha:tapohaos@10.0.0.106:554/stream2
-          roles:
-            - detect
-        - path: rtsp://tapoha:tapohaos@10.0.0.106:554/stream1
-          roles:
-            - record
-    motion:
-      threshold: 25
-      contour_area: 100
-    objects:
-      filters:
-        cat:
-          min_area: 800
-          threshold: 0.65
-
 birdseye:
   enabled: true
   mode: continuous
-  width: 1280
-  height: 720
+  width: 1920
+  height: 1080
   restream: true
   layout:
-    scaling_factor: 2.0
+    scaling_factor: 1.0
 
 version: 0.18-0
 camera_groups:
-  Esterne:
+  Principali:
     order: 1
+    icon: LuLayoutGrid
+    cameras:
+      - cam2
+      - cam3
+  Esterne:
+    order: 2
     icon: LuGlobeLock
     cameras:
       - cam1
-      - cam2
       - cam5
   Interne:
-    order: 2
+    order: 3
     icon: LuHouse
     cameras:
-      - cam3
       - cam4
-      - cam6
+      - cam2
+      - cam3
+  Verticali:
+    order: 4
+    icon: LuGalleryVerticalEnd
+    cameras:
+      - cam2
+      - cam3
