@@ -72,6 +72,11 @@
         href: http://10.0.0.51:8002
         server: my-docker
         container: paperless_web
+    - ScanservJS:
+        icon: scanservjs
+        href: http://10.0.0.52:8021
+        server: server-secondario
+        container: scanservjs
     - Tandoor:
         icon: tandoor-recipes
         href: http://10.0.0.51:8010

@@ -1,0 +1,18 @@
+services:
+  scanservjs:
+    container_name: scanservjs
+    image: sbs20/scanservjs:latest
+    restart: unless-stopped
+    privileged: true
+    ports:
+      - "8021:8080"
+    volumes:
+      # Le scansioni finiscono direttamente nella cartella di consumo di Paperless
+      - /mnt/paperless_consume:/var/lib/scanservjs/output
+      - /var/run/dbus:/var/run/dbus
+    environment:
+      # L'EPSON ET-2810 è visibile sia via rete (epsonds:net:10.0.1.8) sia via USB.
+      # Il backend di rete ha dato errori I/O intermittenti durante le scansioni,
+      # quindi usiamo solo il collegamento USB locale.
+      SCANIMAGE_LIST_IGNORE: "true"
+      DEVICES: "epsonds:libusb:004:002"
