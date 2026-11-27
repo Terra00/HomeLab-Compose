@@ -55,6 +55,11 @@
         href: http://10.0.0.51:8008
         server: my-docker
         container: sillytavern
+    - Tandoor:
+        icon: tandoor-recipes
+        href: http://10.0.0.51:8010
+        server: my-docker
+        container: tandoor
 
 - Produttività:
     - Actual:
@@ -77,11 +82,6 @@
         href: http://10.0.0.52:8021
         server: server-secondario
         container: scanservjs
-    - Tandoor:
-        icon: tandoor-recipes
-        href: http://10.0.0.51:8010
-        server: my-docker
-        container: tandoor
     - Vaultwarden:
         icon: vaultwarden
         href: http://10.0.0.51:8007
