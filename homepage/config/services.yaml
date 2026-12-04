@@ -31,7 +31,7 @@
         server: server-secondario
         container: bookorbit-app
     - Grimoire:
-        icon: grimoire
+        icon: /icons/grimoire-logo.png
         href: http://10.0.0.52:8018
         server: server-secondario
         container: grimoire
