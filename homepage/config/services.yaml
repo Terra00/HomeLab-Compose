@@ -115,6 +115,11 @@
           type: homeassistant
           url: http://10.0.0.50:8123
           key: "{{HOMEPAGE_VAR_HA_TOKEN}}"
+    - PairBasket:
+        icon: /icons/pairbasket.svg
+        href: https://10.0.0.51:8023
+        server: my-docker
+        container: pairbasket
     - Pi-hole:
         icon: pi-hole
         href: http://10.0.0.51:8000/admin/login

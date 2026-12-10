@@ -1,0 +1,36 @@
+# PairBasket: cassaforte self-hosted dei codici di pairing Matter / HomeKit / Z-Wave.
+# Tutto sta in ./data (SQLite, vault.json leggibile, backup, upload e certificato).
+services:
+  pairbasket:
+    container_name: pairbasket
+    image: ghcr.io/minhaferzz/pairbasket:latest
+    restart: unless-stopped
+    ports:
+      # Solo HTTPS: la 3000 interna (HTTP) non è pubblicata, si entra dal certificato self-signed.
+      # PUBLIC_HTTPS_PORT deve combaciare con la porta host di questo mapping.
+      - "8023:3443"
+    volumes:
+      - ./data:/data
+    environment:
+      - TZ=${TZ:-Europe/Rome}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      # none = aperto sulla LAN | apikey = serve la chiave | proxy = login delegato al reverse proxy
+      - AUTH_MODE=${AUTH_MODE:-none}
+      # Chiave fissa per script e browser (min. 20 caratteri): vuota = si genera da Settings
+      - API_KEY=${API_KEY:-}
+      - AUTO_TLS=${AUTO_TLS:-true}
+      # Deve combaciare con la porta host del mapping HTTPS qui sopra
+      - PUBLIC_HTTPS_PORT=${PUBLIC_HTTPS_PORT:-8023}
+      - TLS_SANS=${TLS_SANS:-IP:10.0.0.51,DNS:pairbasket.local}
+      - AUTO_JSON_MIRROR=true
+      # Lookup maker/model Matter sul DCL pubblico (manda solo vendor/product ID, mai i codici)
+      - DCL_LOOKUP_ENABLED=${DCL_LOOKUP_ENABLED:-true}
+      - AUTO_BACKUP_CRON=${AUTO_BACKUP_CRON:-0 3 * * *}
+      - AUTO_BACKUP_RETENTION=${AUTO_BACKUP_RETENTION:-14}
+      - TRASH_RETENTION_DAYS=${TRASH_RETENTION_DAYS:-30}
+      # Permette alla card di Home Assistant di aprire i codici in un iframe
+      - FRAME_ANCESTORS=${FRAME_ANCESTORS:-http://10.0.0.50:8123}
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
