@@ -21,9 +21,9 @@ layout:
   Produttività:
     style: column
     columns: 1
-  Media:
+  Lifestyle:
     style: column
     columns: 1
   Sviluppo:
-    style: column
-    columns: 1
+    style: row
+    columns: 3

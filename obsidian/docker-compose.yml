@@ -3,7 +3,7 @@ services:
     image: hacdias/webdav
     container_name: obsidian-livesync
     ports:
-      - "8013:8080"
+      - "8013:6065"
     volumes:
       - ./data:/data
       - ./config.yaml:/config.yaml
